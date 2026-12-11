@@ -597,108 +597,160 @@ html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeh
   max-width: 22em;
 }
 
-/* Case study: larger photo mosaic, compact price card (Dec 6) */
+/* Case study: compact cards, chef / price / couple then menu | mosaic */
+#einblicke {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+#einblicke .case-study-head { max-width: 34em; }
+#einblicke .case-study-head.sec-head { margin-bottom: 20px; }
+#einblicke .case-study-head h2 { font-size: clamp(28px, 4vw, 40px); }
+#einblicke .case-study-intro {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+#einblicke .story-card {
+  border-radius: 12px;
+  padding: 14px 16px 14px;
+}
+#einblicke .story-card-chef { padding: 14px 16px; min-height: 0; }
+#einblicke .chef-people { gap: 12px; }
+#einblicke .chef-person { gap: 10px; }
+#einblicke .chef-photo-slot,
+#einblicke .chef-photo-slot.has-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+}
+#einblicke .chef-icon { width: 28px; height: 28px; }
+#einblicke .chef-copy h3,
+#einblicke .story-card-couple h3 {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  margin: 0 0 2px;
+}
+#einblicke .chef-resto { font-size: 12px; }
+#einblicke .chef-honours {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+#einblicke .chef-honours li + li { margin-top: 3px; }
+#einblicke .couple-meta { margin: 0; font-size: 12px; }
+#einblicke .couple-quote { margin: 8px 0 0; }
+#einblicke .couple-quote p { font-size: clamp(16px, 1.6vw, 20px); }
+#einblicke .story-card-menu { padding: 16px 18px 14px; }
+#einblicke .menu-kicker,
+#einblicke .price-kicker { margin: 0 0 8px; font-size: 10px; }
+#einblicke .menu-list li { padding: 8px 4px; }
+#einblicke .menu-num { margin-bottom: 2px; font-size: 9px; }
+#einblicke .menu-list h4 { font-size: 18px; }
+#einblicke .menu-list p { font-size: 12px; margin-top: 2px; }
+#einblicke .menu-list li ul { margin-top: 4px; font-size: 12px; }
+#einblicke .menu-closing { margin: 10px 0 0; font-size: 13px; }
+#einblicke .story-card-price {
+  padding: 14px 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#einblicke .story-card-price .price-hero {
+  font-size: clamp(22px, 2vw, 28px);
+  margin: 0 0 6px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #f7f3ee;
+}
 #einblicke .story-card-price .price-hero span:not(.ph-amount) {
   display: block;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #c9a54a;
 }
+#einblicke .story-card-price .price-note {
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: none;
+  margin: 0;
+  color: #e8e0d2;
+}
+#einblicke .photo-grid { gap: 8px; }
+#einblicke .photo-grid .tile { border-radius: 12px; }
 #einblicke .photo-grid .tile-pos-table img { object-position: 50% 42%; }
 #einblicke .photo-grid .tile-pos-tent img { object-position: 50% 28%; }
 #einblicke .photo-grid .tile-pos-shared img { object-position: 50% 62%; }
 #einblicke .photo-grid .tile-pos-grill img { object-position: 50% 40%; }
 #einblicke .photo-grid .tile-pos-avocado img { object-position: 50% 58%; }
 
-@media (min-width: 800px) {
+html.feat-casestudy #einblicke .story-card-chef { grid-area: chef; }
+html.feat-casestudy #einblicke .story-card-couple { grid-area: couple; }
+html.feat-casestudy #einblicke .story-card-menu { grid-area: menu; }
+html.feat-casestudy #einblicke .story-card-price { grid-area: price; }
+html.feat-casestudy #einblicke .case-bento .photo-grid { grid-area: mosaic; }
+
+/* Desktop and tablet: chef | price | couple, then menu | mosaic */
+@media (min-width: 768px) {
   html.feat-casestudy #einblicke .case-bento {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      "mosaic mosaic"
-      "chef   couple"
-      "menu   price";
-    align-items: start;
-    gap: 16px;
+      "chef chef price price couple couple"
+      "menu menu menu mosaic mosaic mosaic";
+    align-items: stretch;
+    gap: 12px;
   }
   html.feat-casestudy #einblicke .case-bento .photo-grid {
-    grid-area: mosaic;
     margin: 0;
-    height: auto;
-    min-height: 560px;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
     grid-template-columns: 2fr 1fr 1fr;
     grid-template-rows: 1fr 1fr;
   }
-  html.feat-casestudy #einblicke .story-card-price {
-    align-self: start;
-    padding: 16px 18px 16px;
-    text-align: left;
-  }
-  html.feat-casestudy #einblicke .story-card-price .price-kicker { margin-bottom: 8px; }
-  html.feat-casestudy #einblicke .story-card-price .price-hero {
-    font-size: clamp(26px, 2.4vw, 32px);
-    margin: 0 0 8px;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-  }
-  html.feat-casestudy #einblicke .story-card-price .price-note {
-    font-size: 13px;
-    line-height: 1.45;
-    max-width: none;
-    margin: 0;
-    color: #e8e0d2;
-  }
 }
 
-@media (min-width: 1100px) {
+/* Narrow tablet: keep the three top cards, stack menu then mosaic so the menu is not cramped */
+@media (min-width: 768px) and (max-width: 899px) {
   html.feat-casestudy #einblicke .case-bento {
-    grid-template-columns: 1fr 1fr 0.85fr;
     grid-template-areas:
-      "mosaic mosaic mosaic"
-      "chef   couple price"
-      "menu   menu   menu";
-    align-items: stretch;
+      "chef chef price price couple couple"
+      "menu menu menu menu menu menu"
+      "mosaic mosaic mosaic mosaic mosaic mosaic";
   }
   html.feat-casestudy #einblicke .case-bento .photo-grid {
-    min-height: 640px;
-  }
-  html.feat-casestudy #einblicke .story-card-price {
-    align-self: stretch;
-    padding: 20px 20px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    height: auto;
+    min-height: 420px;
   }
 }
 
-@media (max-width: 799px) {
+@media (max-width: 767px) {
   html.feat-casestudy #einblicke .case-bento {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "mosaic"
       "chef"
+      "price"
       "couple"
-      "menu"
-      "price";
+      "mosaic"
+      "menu";
+    gap: 10px;
   }
   html.feat-casestudy #einblicke .case-bento .photo-grid {
     margin: 0;
     min-height: 0;
     height: auto;
   }
-  #einblicke .photo-grid .tile { min-height: 180px; }
-  #einblicke .photo-grid .tile.tile-lg { min-height: 280px; }
-  html.feat-casestudy #einblicke .story-card-price {
-    padding: 20px 20px 18px;
-    text-align: left;
-  }
-  html.feat-casestudy #einblicke .story-card-price .price-hero {
-    font-size: 28px;
-    margin: 0 0 8px;
-  }
+  #einblicke .photo-grid .tile { min-height: 152px; }
+  #einblicke .photo-grid .tile.tile-lg { min-height: 220px; }
+  #einblicke .story-card-price .price-hero { font-size: 26px; }
+  #einblicke .chef-copy h3,
+  #einblicke .story-card-couple h3 { font-size: 17px; }
 }
+
+html.shot-case #einblicke { padding-top: 40px; padding-bottom: 40px; }
 
 /* Freeze case-study fade when any ?shot is present */
 html.shot .case-bento .photo-grid,
@@ -771,3 +823,11 @@ html.shot .story-card {
 
 /* Language switch (built sites): two links, current one marked */
 .lang-switch a[aria-current="page"] { color: #fff; font-weight: 700; }
+
+/* Aalborg (Dec 9): a region with three chef cards fits three across on desktop */
+@media (min-width: 1000px) {
+  .region-track:has(> .region-chef-card:nth-child(3)) .region-chef-card {
+    flex: 0 1 calc(33.333% - 14px);
+    max-width: calc(33.333% - 14px);
+  }
+}
