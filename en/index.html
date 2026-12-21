@@ -1033,5 +1033,347 @@
     else dropEmptyMenuNames();
   })();
   </script>
+<script>
+  /* DE only (Dec 21, German draft): 10 live wedding menus from chefmade.de
+     for the DE region cards. Kept out of the shared js/app.js so the DK
+     build stays byte-identical. Runs right after js/app.js, before
+     DOMContentLoaded renders the cards.
+     - Replaces the private-dining menus of Juli, Flemming Borgwardt and
+       Antoine with their wedding menus, and gives Vincent the live menu title.
+     - Adds Sophie (Berlin), Boris L (Hamburg), Marvin, Luisa Wendt and
+       Leonardo (Rhineland & Ruhr), and Nawaf with his 3 buffet-style options
+       as 3 cards (Rhine-Main).
+     - /en/ shows English translations of every DE chef menu, including
+       Matias Diaz Silva and Jakob, so no German menu is left on /en/.
+     Sources: the chefmade.de menu pages listed on each card (Dec 21). */
+  (function () {
+    var regions = window.WEDDING_REGIONS;
+    if (!regions) return;
+    var EN = (document.documentElement.getAttribute("lang") || "de").slice(0, 2) === "en";
+    var BASE = (window.ASSET_BASE || "") + "assets/img/chefs/";
+    function L(de, en) { return EN ? en : de; }
+    function price(n) { return EN ? "€" + n + " per person" : n + " € pro Person"; }
+    function region(id) {
+      for (var i = 0; i < regions.length; i++) {
+        if (regions[i].id === id && regions[i].market === "de") return regions[i];
+      }
+      return null;
+    }
+    function chef(reg, name) {
+      if (!reg) return null;
+      for (var i = 0; i < reg.chefs.length; i++) if (reg.chefs[i].name === name) return reg.chefs[i];
+      return null;
+    }
+    function setMenu(c, m) {
+      if (!c) return;
+      for (var k in m) c[k] = m[k];
+    }
+    function add(reg, c) {
+      if (!reg || chef(reg, c.name) && !c.allowDuplicate) return;
+      delete c.allowDuplicate;
+      reg.chefs.push(c);
+    }
+
+    /* Existing chefs: English menus on /en/ only */
+    var berlin = region("berlin"), hamburg = region("hamburg"), munich = region("munich");
+    var ruhr = region("rhineland-ruhr"), main = region("rhine-main");
+    if (EN) {
+      setMenu(chef(berlin, "Matias Diaz Silva"), {
+        courses: [
+          ["INVOLTINI OF MEAGRE", "Rocoto | sweet potato | coriander | Amalfi lemon"],
+          ["VEAL FILLET", "Huacatay | polenta | ají amarillo"],
+          ["STRAWBERRY", "Chocolate from Perú | Disaronno Amaretto"]
+        ],
+        price: "from €145 per person"
+      });
+      setMenu(chef(ruhr, "Jakob"), {
+        menuName: "Essence of Autumn",
+        courses: [
+          ["Course 1", "Rich wild mushroom consommé | porcini ravioli | poached royale | vegetable pearls"],
+          ["Course 2", "Confit fillet of skrei | leaf spinach | crispy potato straw | chive beurre blanc"],
+          ["Course 3", "Basted young venison saddle in a herb crust | juniper jus | red cabbage | Brussels sprout leaves"],
+          ["Course 4", "Crisp filo pastry | dark Valrhona chocolate mousse | plum compote | sour cream ice cream with thyme"]
+        ],
+        price: "from €155 per person"
+      });
+    }
+
+    /* Juli, Munich: chefmade.de/juli/hochzeitsmenu-von-juli-vorspeisen-zum-teilen */
+    setMenu(chef(munich, "Juli"), {
+      big: BASE + "juli-wedding-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Juli in ihrer Küche bei der Zubereitung eines Gerichts", "Juli cooking a dish in her kitchen"),
+      menuName: L("Hochzeitsmenü von Juli - Vorspeisen zum Teilen", "Juli's wedding menu - starters to share"),
+      courses: EN ? [
+        ["Starters to share (4 dishes in the middle of the table)", "Whipped butter with hibiscus sea salt and gochujang miso sesame butter, pickled vegetables & sourdough bread by Julius Brantner · Tomato salad in every colour with peach, Turkish cheese in tarragon oil & pomegranate dressing · Creamy chickpeas and white beans with Parmesan, leaf salads, sesame balsamic dressing & roasted seeds · Mediterranean tuna tartare with basil oil, lemon & chilli crunch (mildly spicy)"],
+        ["Main course served at the table (choice of two dishes)", "Beef braised in bourbon on parsnip purée with seasonal vegetables and roasted spring onion gremolata OR aubergine confit on parsnip purée with lemon, celeriac and fennel soffritto and seed crunch"],
+        ["Yuzu lime cream", "With mango, brown butter crumble and black sesame brittle"]
+      ] : [
+        ["Vorspeisen zum Teilen (4 Gerichte in der Tischmitte)", "Aufgeschlagene Butter mit Hibiskus-Meersalz und Gochujang-Miso-Sesam-Butter, eingelegtes Gemüse & Sauerteigbrot von Julius Brantner · Tomatensalat in allen Farben mit Pfirsich, türkischem Zupfkäse in Estragonöl & Granatapfel-Dressing · Cremige Kichererbsen und weiße Bohnen mit Parmesan, Blattsalaten, Sesam-Balsamico-Dressing & gerösteten Saaten · Mediterranes Thunfischtatar mit Basilikumöl, Zitrone & Chili-Crunch (leicht scharf)"],
+        ["Hauptgang am Platz serviert (zwei Gerichte zur Auswahl)", "In Bourbon geschmortes Rind auf Pastinakenpüree mit Gemüse der Saison und Gremolata von gerösteten Frühlingszwiebeln ODER Auberginen-Confit auf Pastinakenpüree mit Zitronen-Sellerie-Fenchel-Soffritto und Kerndl-Crunch"],
+        ["Yuzu-Limetten-Creme", "Mit Mango, Braune-Butter-Crumble und schwarzem Sesamkrokant"]
+      ],
+      price: price(168)
+    });
+
+    /* Flemming Borgwardt, Hamburg: chefmade.de/flemming-borgwardt/hochzeitsmenu-4-gang-menu-summer-signature */
+    setMenu(chef(hamburg, "Flemming Borgwardt"), {
+      big: BASE + "flemming-wedding-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Dessertteller mit eingelegtem Pfirsich, Creme und Kräutern", "Dessert plate with pickled peach, cream and herbs"),
+      menuName: L("Hochzeitsmenü - Summer Signature", "Wedding menu - Summer Signature"),
+      courses: EN ? [
+        ["Hamachi crudo", "Grapefruit · elderflower · jalapeño · avocado · imperial caviar (served with sourdough bread and whipped salted butter)"],
+        ["Carabinero", "Coral hollandaise · kumquat · preserved lemon · fennel · tarragon oil"],
+        ["Barbary duck", "Celeriac · balsamic cherry · radicchio · pickled mustard seeds · duck jus"],
+        ["White peach", "Yoghurt mousse · raspberry · lemon verbena · pistachio · peach sorbet"]
+      ] : [
+        ["Hamachi Crudo", "Grapefruit · Holunderblüte · Jalapeño · Avocado · Imperial Kaviar (begleitet von Sauerteigbrot mit aufgeschlagener Salzbutter)"],
+        ["Carabinero", "Korallen-Hollandaise · Kumquat · Salzzitrone · Fenchel · Estragonöl"],
+        ["Barbarie-Ente", "Sellerie · Balsamico-Kirsche · Radicchio · eingelegte Senfsaat · Entenjus"],
+        ["Weißer Pfirsich", "Joghurtmousse · Himbeere · Zitronenverbene · Pistazie · Pfirsichsorbet"]
+      ],
+      price: price(350)
+    });
+
+    /* Antoine, Frankfurt: chefmade.de/antoine/hochzeitsmenu-4-gange-von-antoines-kitchen */
+    setMenu(chef(main, "Antoine"), {
+      big: BASE + "antoine-wedding-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Drei angerichtete Teller mit Lachs, grünem Gemüse und Sauce", "Three plated dishes with salmon, green vegetables and sauce"),
+      menuName: L("Klassisches Hochzeitsmenü von Antoine", "Antoine's classic wedding menu"),
+      courses: EN ? [
+        ["Salmon tartare", "With avocado, citrus fruits and herb oil"],
+        ["Pan-fried scallops", "With beurre blanc and caviar"],
+        ["Beef fillet", "With red wine jus, truffle mashed potatoes and baby vegetables"],
+        ["Antoine's Kitchen tiramisu", "Sponge, coffee mousse, salted caramel ice cream and cocoa"]
+      ] : [
+        ["Lachstatar", "Mit Avocado, Zitrusfrüchten und Kräuteröl"],
+        ["Gebratene Jakobsmuscheln", "Mit Beurre blanc und Kaviar"],
+        ["Rinderfilet", "Mit Rotwein-Jus, Trüffel-Kartoffelpüree und Babygemüse"],
+        ["Antoine's Kitchen Tiramisu", "Biskuit, Kaffeemousse, gesalzenes Karamelleis und Kakao"]
+      ],
+      price: price(120)
+    });
+
+    /* Vincent, Rhineland & Ruhr: chefmade.de/vincent/7-gange-hochzeitsmenu-von-vincent.
+       Live menu title and price; the live dish photo replaces the earlier one. */
+    setMenu(chef(ruhr, "Vincent"), {
+      big: BASE + "vincent-wedding-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Dunkle Schalen mit Fisch, gelber Sauce und Kräutern", "Dark bowls with fish, yellow sauce and herbs"),
+      menuName: L("7-Gänge-Hochzeitsmenü", "7-course wedding menu"),
+      courses: EN ? [
+        ["Wagyu tartare", "Cauliflower · cucumber · soft egg yolk · tarragon · herb crumble (vegetarian: carrot tartare)"],
+        ["Kingfish", "Soy · passion fruit · quinoa · avocado (vegetarian: avocado)"],
+        ["Quail terrine", "Corn-fed chicken · leek · potato · curry (vegetarian: leek terrine)"],
+        ["Monkfish", "Parma ham · ratatouille · young vegetables · smoked paprika sauce (vegetarian: young seasonal vegetables)"],
+        ["Truffle risotto (vegetarian)", "Poached egg · Parmesan foam"],
+        ["Veal fillet", "Roasted sweet potato · Hasselback potato · Romanesco · black garlic jus (vegetarian: dry-aged beetroot)"],
+        ["Strawberry mousse", "Strawberry foam · Greek yoghurt · chocolate · meringue (plant-based option with matching garnish on request)"]
+      ] : [
+        ["Wagyu-Tatar", "Blumenkohl · Gurke · weiches Eigelb · Estragon · Kräuter-Crumble (vegetarisch: Karotten-Tatar)"],
+        ["Kingfish", "Soja · Passionsfrucht · Quinoa · Avocado (vegetarisch: Avocado)"],
+        ["Wachtelterrine", "Maishähnchen · Lauch · Kartoffel · Curry (vegetarisch: Lauchterrine)"],
+        ["Seeteufel", "Parmaschinken · Ratatouille · junges Gemüse · geräucherte Paprikasauce (vegetarisch: junges Gemüse der Saison)"],
+        ["Trüffelrisotto (vegetarisch)", "Pochiertes Ei · Parmesanschaum"],
+        ["Kalbsfilet", "Geröstete Süßkartoffel · Hasselback-Kartoffel · Romanesco · Jus mit schwarzem Knoblauch (vegetarisch: Dry-Aged-Rote-Bete)"],
+        ["Erdbeermousse", "Erdbeerschaum · griechischer Joghurt · Schokolade · Baiser (pflanzliche Option mit passender Garnitur auf Anfrage)"]
+      ],
+      price: price(200)
+    });
+
+    /* Sophie Weiser, Berlin: chefmade.de/sophie-weiser/koreanisches-hochzeitsmenu-family-style-sharing */
+    add(berlin, {
+      name: "Sophie Weiser",
+      avatar: BASE + "sophie-weiser-avatar.webp",
+      big: BASE + "sophie-weiser-big.webp",
+      bigPos: "60% 60%",
+      alt: L("Bunter Tomatensalat mit Sesam und Sauce in einer hellen Schale", "Colourful tomato salad with sesame and sauce in a light bowl"),
+      menuName: L("Hochzeitsmenü im asiatischen Stil - Family-Style Sharing", "Asian-style wedding menu - family-style sharing"),
+      courses: EN ? [
+        ["Starters", "Korean beef tartare with dashi pear, sesame oil, chives, egg yolk and crispy rice cracker · Crispy tofu: fried tofu with gochugaru sesame dressing · Gimbap: filled rice rolls · Braised ribs · Smashed cucumber salad: cucumber, gochugaru, garlic, rice vinegar and sesame · Grilled aubergine with fermented soy chilli sauce · Homemade kimchi and pickled daikon"],
+        ["Main course", "Beef bulgogi with sesame and spring onions · Japchae: glass noodles with vegetables and mushrooms · Grilled marinated chicken thighs · Potatoes braised in soy and garlic · Sesame spinach and seasonal vegetables · Steamed rice with sesame and nori"],
+        ["Dessert", "Pears poached in cinnamon, ginger and honey with black sesame ice cream, miso caramel and rice crumble"]
+      ] : [
+        ["Vorspeisen", "Koreanisches Rindertatar mit Dashi-Birne, Sesamöl, Schnittlauch, Eigelb und knusprigem Reiscracker · Crispy Tofu: frittierter Tofu mit Gochugaru-Sesam-Dressing · Gimbap: gefüllte Reisrollen · Geschmorte Rippchen · Smashed-Gurkensalat: Gurke, Gochugaru, Knoblauch, Reisessig und Sesam · Gegrillte Aubergine mit fermentierter Soja-Chili-Sauce · Hausgemachtes Kimchi und eingelegter Daikon"],
+        ["Hauptgang", "Beef Bulgogi mit Sesam und Frühlingszwiebeln · Japchae: Glasnudeln mit Gemüse und Pilzen · Gegrillte marinierte Hühneroberschenkel · In Soja und Knoblauch geschmorte Kartoffeln · Sesam-Spinat und saisonales Gemüse · Gedämpfter Reis mit Sesam und Nori"],
+        ["Dessert", "In Zimt, Ingwer und Honig pochierte Birnen mit schwarzem Sesameis, Misokaramell und Reis-Crumble"]
+      ],
+      price: price(120)
+    });
+
+    /* Boris L, Hamburg: chefmade.de/boris-l/modernes-4-gange-hochzeitsmenu-sharing-fine-dining */
+    add(hamburg, {
+      name: "Boris L",
+      avatar: BASE + "boris-l-avatar.webp",
+      big: BASE + "boris-l-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Hände richten frische Kräuter auf einem kleinen Gericht an", "Hands arranging fresh herbs on a small dish"),
+      menuName: L("Modernes Hochzeitsmenü - Sharing & Fine Dining", "Modern wedding menu - sharing & fine dining"),
+      courses: EN ? [
+        ["Sharing starter", "Bread & whipped butter · Burrata with assorted tomatoes · Tuna tartare with avocado and yuzu · Vitello with truffled tuna cream"],
+        ["Intermediate course", "Parmesan foam soup · croutons · wild garlic oil"],
+        ["Main course", "Rump steak · halibut fillet · sweet potato cream · young vegetables · miso hollandaise · Vegetarian option: vegetable spring roll · sweet potato cream · miso hollandaise"],
+        ["Dessert", "Strawberry tiramisu · chocolate malheur with pistachio · white chocolate mousse with mango and raspberries"]
+      ] : [
+        ["Sharing-Vorspeise", "Brot & aufgeschlagene Butter · Burrata mit verschiedenen Tomaten · Thunfischtatar mit Avocado und Yuzu · Vitello mit getrüffelter Thunfischcreme"],
+        ["Zwischengang", "Parmesanschaumsuppe · Croutons · Bärlauchöl"],
+        ["Hauptgang", "Rumpsteak · Heilbuttfilet · Süßkartoffelcreme · junges Gemüse · Miso-Hollandaise · Vegetarische Option: Gemüsefrühlingsrolle · Süßkartoffelcreme · Miso-Hollandaise"],
+        ["Dessert", "Erdbeer-Tiramisu · Schokoladen-Malheur mit Pistazie · weißes Schokoladenmousse mit Mango und Himbeeren"]
+      ],
+      price: price(70)
+    });
+
+    /* Marvin, Münster: chefmade.de/marvin/live-bbq-hochzeitsmenu */
+    add(ruhr, {
+      name: "Marvin",
+      avatar: BASE + "marvin-wedding-avatar.webp",
+      big: BASE + "marvin-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Angerichteter Teller mit Kartoffeltörtchen, pochiertem Ei und Kräutern auf gelber Creme", "Plated dish with a potato cake, poached egg and herbs on a yellow cream"),
+      menuName: L("Live BBQ Hochzeitsmenü", "Live BBQ wedding menu"),
+      courses: EN ? [
+        ["Main course: grill buffet (cooked live)", "Steak skewers finished with fleur de sel · Lamb loin steaks in a garlic herb marinade · Salmon fillet · Grilled prawn skewers · Freshly prepared Mediterranean wok vegetables"],
+        ["Sides", "Truffle potato wedges · Celeriac purée · Lamb's lettuce with raspberry dressing, cherry tomatoes, walnuts and feta"],
+        ["Bread & dips", "Ciabatta and Finnish baguette · Guacamole · Curry, date and coriander cream · Truffle aioli"],
+        ["Dessert", "Pavlova, finished fresh on site"],
+        ["Drinks (all you can drink)", "Included throughout the event: Conte di Campiano Appassimento · White wine 0.0% · Sauvignon Blanc · Aperitif: Limoncello Spritz, Espresso Martini"]
+      ] : [
+        ["Hauptgang: Grillbuffet (Live-Zubereitung)", "Steak-Spieße, verfeinert mit Fleur de Sel · Lammrückensteaks in Knoblauch-Kräuter-Marinade · Lachsfilet · Gegrillte Garnelenspieße · Frisch zubereitetes mediterranes Wokgemüse"],
+        ["Beilagen", "Trüffel-Kartoffelspalten · Selleriepüree · Feldsalat mit Himbeerdressing, Cherrytomaten, Walnüssen und Feta"],
+        ["Brot & Dips", "Ciabatta und Finnenbaguette · Guacamole · Curry-Dattel-Koriander-Creme · Trüffel-Aioli"],
+        ["Dessert", "Frisch vor Ort fertiggestellte Pavlova"],
+        ["Getränkebegleitung (All-you-can-drink)", "Während der gesamten Veranstaltung inklusive: Conte di Campiano Appassimento · Weißwein 0,0% · Sauvignon Blanc · Aperitif: Limoncello Spritz, Espresso Martini"]
+      ],
+      price: price(82)
+    });
+
+    /* Luisa Wendt: chefmade.de/luisa-wendt/hochzeitsmenu-2027-im-sommergarten */
+    add(ruhr, {
+      name: "Luisa Wendt",
+      avatar: BASE + "luisa-wendt-avatar.webp",
+      big: BASE + "luisa-wendt-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Teller mit hellen Gemüsestreifen, Kirschtomaten und Sauce", "Plate with light vegetable strips, cherry tomatoes and sauce"),
+      menuName: L("Hochzeitsmenü 2027 - Im Sommergarten", "Wedding menu 2027 - In the summer garden"),
+      courses: EN ? [
+        ["Oven-roasted beetroot & goat's cream cheese", "Raspberries · caramelised walnuts · thyme honey"],
+        ["Pea velouté & mint", "Lemon crème fraîche · mangetout · sourdough croutons"],
+        ["Pan-fried king oyster mushroom & chanterelles", "Potato gratin · young carrots · rich mushroom jus"],
+        ["Lemon tartlet & blackberries", "Shortcrust pastry · lemon cream · fresh blackberries · elderflower cream"]
+      ] : [
+        ["Ofengeröstete Rote Bete & Ziegenfrischkäse", "Himbeeren · karamellisierte Walnüsse · Thymianhonig"],
+        ["Erbsenvelouté & Minze", "Zitronen-Crème-fraîche · Zuckerschoten · Sauerteigcroûtons"],
+        ["Gebratener Kräuterseitling & Pfifferlinge", "Kartoffelgratin · junge Möhren · kräftige Pilzjus"],
+        ["Zitronentörtchen & Brombeeren", "Mürbeteig · Zitronencreme · frische Brombeeren · Holunderblütencreme"]
+      ],
+      price: price(174)
+    });
+
+    /* Leonardo: chefmade.de/leonardo/hochzeitsmenu-fine-dining-von-leonardo */
+    add(ruhr, {
+      name: "Leonardo",
+      avatar: BASE + "leonardo-avatar.webp",
+      big: BASE + "leonardo-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Kleine angerichtete Häppchen auf einem hellen Teller", "Small plated bites on a light plate"),
+      menuName: L("Hochzeitsmenü - Fine Dining von Leonardo", "Wedding menu - fine dining by Leonardo"),
+      courses: EN ? [
+        ["Opening", "Canapés · amuse-bouche · bread and butter"],
+        ["1st starter", "Angus beef rosette with caviar (vegetarian: tomato tartare rosette with vegetarian caviar)"],
+        ["2nd starter", "Hamachi crudo with yuzu, cucumber, dill and elderflower (vegetarian: palm heart ceviche)"],
+        ["Intermediate course", "Cod with shoyu beurre blanc, sorrel and celeriac miso (vegetarian: pear)"],
+        ["Main course", "Black Angus fillet with potato dauphine, chanterelles and parsnip (vegetarian: chanterelle raviolo with truffle)"],
+        ["Pre-dessert", "Pre-dessert"],
+        ["Dessert", "Dark chocolate with cherry, sabayon and hazelnut"],
+        ["Finale & children's menu", "Petit fours · Children's menu: Iberico ham croquettes, Black Angus fillet with potato cream, chocolate dessert"]
+      ] : [
+        ["Auftakt", "Canapés · Amuse-Bouche · Brot und Butter"],
+        ["1. Vorspeise", "Angus Beef Rosette mit Kaviar (Vegetarisch: Tomaten-Tatar-Rosette mit vegetarischem Kaviar)"],
+        ["2. Vorspeise", "Hamachi Crudo mit Yuzu, Gurke, Dill und Holunderblüte (Vegetarisch: Palmenherz-Ceviche)"],
+        ["Zwischengang", "Kabeljau mit Shoyu Beurre Blanc, Sauerampfer und Sellerie-Miso (Vegetarisch: Birne)"],
+        ["Hauptgang", "Black Angus Filet mit Kartoffel Dauphine, Pfifferlingen und Pastinake (Vegetarisch: Pfifferling-Raviolo mit Trüffel)"],
+        ["Predessert", "Predessert"],
+        ["Dessert", "Dunkle Schokolade mit Kirsche, Sabayon und Haselnuss"],
+        ["Ausklang & Kindermenü", "Petit Fours · Kindermenü: Ibérico-Schinkenkroketten, Black Angus Filet mit Kartoffelcreme, Schokoladendessert"]
+      ],
+      price: price(250)
+    });
+
+    /* Nawaf, Rhine-Main: 3 buffet-style options from chefmade.de/nawaf, one card each. */
+    add(main, {
+      name: "Nawaf", allowDuplicate: true,
+      avatar: BASE + "nawaf-avatar.webp",
+      big: BASE + "nawaf-levantine-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Mezze-Teller mit Spießen, Salaten und Fladenbrot auf einem gedeckten Tisch", "Mezze plates with skewers, salads and flatbread on a laid table"),
+      menuName: "Grand Levantine Buffet",
+      courses: EN ? [
+        ["Soup", "Traditional lentil soup"],
+        ["Cold mezze & salads", "Traditional tabbouleh | smoky moutabal | beetroot hummus | fattoush salad"],
+        ["Warm starters", "Crispy cheese rikakat | traditional meat kibbeh"],
+        ["Main dish", "Slow-roasted leg of lamb (ouzi)"],
+        ["Desserts", "Crispy osmalieh cheese rolls | halawet el jibn"]
+      ] : [
+        ["Suppe", "Traditionelle Linsensuppe"],
+        ["Kalte Mezze & Salate", "Traditioneller Taboulé | Rauchiges Moutabal | Rote-Bete-Hummus | Fattoush-Salat"],
+        ["Warme Vorspeisen", "Knusprige Käse-Rikakat | Traditionelle Fleisch-Kibbeh"],
+        ["Hauptgericht", "Langsam geröstete Lammkeule (Ouzi)"],
+        ["Desserts", "Knusprige Osmalieh-Käseröllchen | Halawet El Jibn"]
+      ],
+      price: price(175)
+    });
+    add(main, {
+      name: "Nawaf", allowDuplicate: true,
+      avatar: BASE + "nawaf-avatar.webp",
+      big: BASE + "nawaf-international-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Spieße mit gegrilltem Fleisch und Paprika auf Rotkohl", "Skewers of grilled meat and pepper on red cabbage"),
+      menuName: "International Signature Buffet",
+      courses: EN ? [
+        ["Soup (choose 1)", "Creamy wild mushroom soup | roasted tomato and ginger soup"],
+        ["Salads (choose 2)", "Classic Caesar salad | Mediterranean quinoa salad with roasted vegetables | Caprese salad"],
+        ["Warm starters (both included)", "Crispy vegetable spring rolls | golden mozzarella sticks"],
+        ["Main dishes (all 4 included)", "Meat: slow-braised beef roast | Fish: pan-fried salmon fillet | Chicken: herb-roasted chicken supreme | Vegetarian: truffle risotto with mushrooms and spinach"],
+        ["Desserts (all 3 included)", "Classic crème brûlée | New York cheesecake | chocolate éclairs"]
+      ] : [
+        ["Suppe (1 auswählen)", "Cremige Waldpilzsuppe | Geröstete Tomaten-Ingwer-Suppe"],
+        ["Salate (2 auswählen)", "Klassischer Caesar Salad | Mediterraner Quinoa-Salat mit geröstetem Gemüse | Caprese-Salat"],
+        ["Warme Vorspeisen (beide inklusive)", "Knusprige Gemüse-Frühlingsrollen | Goldbraune Mozzarella-Sticks"],
+        ["Hauptgerichte (alle 4 inklusive)", "Fleisch: langsam geschmorter Rinderbraten | Fisch: gebratenes Lachsfilet | Hähnchen: kräutergebratenes Hähnchen Supreme | Vegetarisch: Trüffel-Risotto mit Pilzen und Spinat"],
+        ["Desserts (alle 3 inklusive)", "Klassische Crème Brûlée | New-York-Cheesecake | Schokoladen-Éclairs"]
+      ],
+      price: price(188)
+    });
+    add(main, {
+      name: "Nawaf", allowDuplicate: true,
+      avatar: BASE + "nawaf-avatar.webp",
+      big: BASE + "nawaf-sushi-big.webp",
+      bigPos: "50% 50%",
+      alt: L("Viele kleine Teller mit Sushi, Sashimi und Beilagen", "Many small plates of sushi, sashimi and sides"),
+      menuName: L("Japanese Sushi Live-Cooking Experience", "Japanese sushi live-cooking experience"),
+      courses: EN ? [
+        ["Warm starter", "Chicken yakitori skewers"],
+        ["Sushi selection (4 kinds, prepared fresh on site)", "Salmon sushi rolls | spicy tuna sushi rolls | mango sushi rolls (vegetarian) | avocado sushi rolls (vegetarian)"],
+        ["Sashimi selection", "The chef's sashimi platter"],
+        ["Dessert", "Chia pudding with pistachio, cherry and orange blossom water"]
+      ] : [
+        ["Warme Vorspeise", "Hähnchen-Yakitori-Spieße"],
+        ["Sushi-Auswahl (4 Sorten, frisch vor Ort zubereitet)", "Lachs-Sushi-Rolls | Spicy-Tuna-Sushi-Rolls | Mango-Sushi-Rolls (vegetarisch) | Avocado-Sushi-Rolls (vegetarisch)"],
+        ["Sashimi-Auswahl", "Sashimi-Platte des Küchenchefs"],
+        ["Dessert", "Chia-Pudding mit Pistazien, Kirsche und Orangenblütenwasser"]
+      ],
+      price: price(188)
+    });
+  })();
+  </script>
+<style>
+  /* DE only (Dec 21): regions with 4 or more chef cards wrap into rows of
+     three on desktop instead of overflowing the page. */
+  @media (min-width: 800px) {
+    .region-track:has(> .region-chef-card:nth-child(4)) { flex-wrap: wrap; }
+  }
+  </style>
 </body>
 </html>
