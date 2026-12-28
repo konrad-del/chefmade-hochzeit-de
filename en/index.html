@@ -26,6 +26,7 @@
 <link href="/css/style.css" rel="stylesheet"/>
 <link href="/css/inklusive-c.css" rel="stylesheet"/>
 <link href="/css/feedback-dec1.css" rel="stylesheet"/>
+<link href="/css/hero-editorial.css" rel="stylesheet"/>
 <script>
     // Source of truth for optional blocks. js/app.js reads the same object.
     // Set a flag to true to reveal the matching [data-feature] block(s)
@@ -134,15 +135,18 @@
 <header class="site-header">
 <div class="header-left">
 <a aria-label="Chefmade" class="logo" href="https://chefmade.de" rel="noopener noreferrer" target="_blank">
-<img alt="chefmade" src="/assets/img/logo_white.svg"/>
+<img alt="chefmade" src="/assets/img/logo_black.svg"/>
 </a>
 </div>
 <nav aria-label="Language" class="lang-switch" data-feature="langtoggle" hidden=""><a href="/" hreflang="de" lang="de" title="Deutsch">DE</a><span aria-hidden="true" class="lang-sep">|</span><a aria-current="page" class="is-active" href="/en/" hreflang="en" lang="en" title="English">EN</a></nav>
 </header>
 <div class="hero-stack">
-<section class="hero-c" id="top">
+<section class="hero-c hero-editorial" id="top">
 <div class="hero-bg">
-<img alt="A festively decorated wedding venue with a cake and hanging blossoms" src="/assets/img/wedding-plan.webp"/>
+<picture>
+<source type="image/webp" srcset="/assets/img/chef-plating-wedding-800.webp 800w, /assets/img/chef-plating-wedding-1200.webp 1200w, /assets/img/chef-plating-wedding.webp 2048w" sizes="(min-width: 800px) 52vw, 100vw"/>
+<img alt="A Chefmade private chef plating dishes for a dinner" src="/assets/img/chef-plating-wedding.jpg" width="2048" height="1365" fetchpriority="high" decoding="async"/>
+</picture>
 </div>
 <div class="hero-copy">
 <div class="magazine-kicker">Wedding · Chefmade</div>

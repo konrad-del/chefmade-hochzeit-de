@@ -1326,6 +1326,8 @@
     var panels = qs(".region-panels", root);
     var title = qs("#region-chefs-title");
     var hero = qs("#hero-title");
+    /* Keep the authored hero heading (incl. the private-chef line) on the default landing. */
+    var HERO_DEFAULT_HTML = hero ? hero.innerHTML : "";
     if (!pills || !panels) return;
 
     pills.innerHTML = "";
@@ -1418,7 +1420,11 @@
         title.textContent = tr("Our favourite wedding chefs in {region}").replace("{region}", regionName(region));
       }
       if (hero) {
-        hero.textContent = opts.titled ? tr("Wedding Catering in {region}").replace("{region}", regionName(region)) : DEFAULT_HERO_TITLE;
+        if (opts.titled) {
+          hero.textContent = tr("Wedding Catering in {region}").replace("{region}", regionName(region));
+        } else {
+          hero.innerHTML = HERO_DEFAULT_HTML;
+        }
       }
       if (opts.updateUrl && window.history && window.history.replaceState) {
         try {

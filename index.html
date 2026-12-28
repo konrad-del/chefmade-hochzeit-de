@@ -26,6 +26,7 @@
 <link href="/css/style.css" rel="stylesheet"/>
 <link href="/css/inklusive-c.css" rel="stylesheet"/>
 <link href="/css/feedback-dec1.css" rel="stylesheet"/>
+<link href="/css/hero-editorial.css" rel="stylesheet"/>
 <script>
     // Source of truth for optional blocks. js/app.js reads the same object.
     // Set a flag to true to reveal the matching [data-feature] block(s)
@@ -134,23 +135,26 @@
 <header class="site-header">
 <div class="header-left">
 <a aria-label="Chefmade" class="logo" href="https://chefmade.de" rel="noopener noreferrer" target="_blank">
-<img alt="chefmade" src="/assets/img/logo_white.svg"/>
+<img alt="chefmade" src="/assets/img/logo_black.svg"/>
 </a>
 </div>
 <nav aria-label="Sprache" class="lang-switch" data-feature="langtoggle" hidden=""><a aria-current="page" class="is-active" href="/" hreflang="de" lang="de" title="Deutsch">DE</a><span aria-hidden="true" class="lang-sep">|</span><a href="/en/" hreflang="en" lang="en" title="English">EN</a></nav>
 </header>
 <div class="hero-stack">
-<section class="hero-c" id="top">
+<section class="hero-c hero-editorial" id="top">
 <div class="hero-bg">
-<img alt="Eine festlich geschmückte Hochzeitslocation mit Torte und hängenden Blüten" src="/assets/img/wedding-plan.webp"/>
+<picture>
+<source type="image/webp" srcset="/assets/img/chef-plating-wedding-800.webp 800w, /assets/img/chef-plating-wedding-1200.webp 1200w, /assets/img/chef-plating-wedding.webp 2048w" sizes="(min-width: 800px) 52vw, 100vw"/>
+<img alt="Privatkoch von Chefmade richtet Teller für ein Dinner an" src="/assets/img/chef-plating-wedding.jpg" width="2048" height="1365" fetchpriority="high" decoding="async"/>
+</picture>
 </div>
 <div class="hero-copy">
 <div class="magazine-kicker">Hochzeit · Chefmade</div>
 
-<h1 id="hero-title">Hochzeitscatering</h1>
+<h1 id="hero-title">Hochzeitscatering <span class="h1-accent">– mit eurem eigenen Privatkoch</span></h1>
 <p class="lede">Gemeinsam mit euch und eurer Hochzeitsplanung gestalten unser Team und ein handverlesener Koch ein maßgeschneidertes Menü, einen reibungslosen Ablauf und Gastfreundschaft auf höchstem Niveau.</p>
 <div class="hero-cta">
-<a class="btn btn-green dk-cta-request" href="https://chefmade.de/dinings/create/1">Unser Hochzeitsdinner anfragen</a>
+<a class="btn btn-green dk-cta-request" href="https://chefmade.de/dinings/create/1">Persönliches Angebot anfordern</a>
 <a class="cta-secondary" data-feature="webinar" data-placeholder="" hidden="" href="[Webinar link]">Kostenloses Hochzeits-Webinar</a>
 <a class="hero-how" href="https://calendar.app.google/d9tpBwHNuPxtKbaC8" rel="noopener noreferrer" target="_blank">Bucht eure Hochzeitsberatung</a>
 </div>
