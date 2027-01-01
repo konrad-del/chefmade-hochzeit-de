@@ -52,7 +52,7 @@
       reviews: true,
       pricing: false,
       casestudy: true,
-      faq: false,
+      faq: true,
       addons: false,
       addonrows: true,
       regionchefs: true,
@@ -131,6 +131,94 @@
     html[data-market-mode="dk"] [data-market="de"],
     html[data-market-mode="de"] [data-market="dk"] { display: none !important; }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Was kostet Hochzeitscatering pro Person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Für eine Hochzeit mit 40 Gästen liegen unsere unverbindlichen Preisbeispiele bei 120 € pro Person für Buffet oder Sharing und bei 145 € für ein serviertes 3–4-Gänge-Menü. Gehobene Menüs mit mindestens fünf Gängen kalkulieren wir auf Anfrage. Der endgültige Preis hängt von Gästezahl, Menü, Location und Service ab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist im Preis für das Hochzeitscatering enthalten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unsere unverbindlichen Hochzeitserlebnisse umfassen euren Privatkoch, beste Zutaten, professionellen Service, Teller und Besteck, Transport, persönliche Planung, einen Willkommensaperitif, Versicherung, Aufbau und Aufräumen. Euer persönliches Angebot bestätigt die konkreten Leistungen und den Gesamtpreis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Stellt ihr Servicepersonal und Kellner für die Hochzeit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir planen mit etwa einer Servicekraft pro zehn Gäste. Die genaue Besetzung stimmen wir auf die Art des Dinners, eure Location und den Ablauf ab und bestätigen sie im Angebot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Brauchen wir eine Küche in unserer Hochzeitslocation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Erzählt uns bei eurer Anfrage von der Location und den vorhandenen Küchenmöglichkeiten. Wir prüfen, was euer Koch und das Team benötigen, koordinieren den Aufbau mit der Location und klären zusätzlichen Ausstattungsbedarf im Angebot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sind Getränke beim Hochzeitscatering inklusive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ein Willkommensaperitif gehört zu unseren unverbindlichen Hochzeitserlebnissen. Teilt uns eure Wünsche für Wein, weitere Getränke oder Barservice mit. Wir besprechen, was sich organisieren lässt, und weisen mögliche Zusatzkosten aus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können wir das Hochzeitsmenü individuell gestalten und Allergien berücksichtigen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Gemeinsam mit eurem Koch entsteht ein persönliches Menü passend zu euren Wünschen und zur Saison. Informiert uns bei der Planung über Allergien, Unverträglichkeiten sowie vegetarische oder vegane Gäste, damit der Koch passende Optionen mit euch abstimmen kann."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können wir das Menü vorab probieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, wir organisieren ein Menü-Tasting im Rahmen der Planung. Unser Team klärt die Einzelheiten mit euch, bevor ihr euch endgültig entscheidet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wo in Deutschland bietet Chefmade Hochzeitscatering an?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wir arbeiten mit handverlesenen Köchen in ganz Deutschland, unter anderem in Berlin und Brandenburg, Hamburg und Norddeutschland, München und Oberbayern, Rheinland und Ruhrgebiet sowie in der Rhein-Main- und Rhein-Neckar-Region. Nennt uns eure Location oder Postleitzahl, damit wir die Verfügbarkeit prüfen können."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie früh sollten wir einen Hochzeitskoch buchen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wir empfehlen, möglichst früh anzufragen, sobald euer Hochzeitstermin und die ungefähre Gästezahl feststehen, besonders für begehrte Wochenenden und Sommertermine. Die Verfügbarkeit hängt vom Koch, der Region und dem Datum ab. Auch kurzfristige Anfragen sind willkommen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie bekommen wir ein persönliches Angebot für unser Hochzeitscatering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Teilt uns Datum, Location, geschätzte Gästezahl und euren gewünschten Dinnerstil mit oder bucht eine kostenlose Beratung. Unser Team bespricht Menü, Koch, Service und Logistik mit euch und erstellt ein persönliches Angebot."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="variant-c">
 <header class="site-header">
@@ -686,26 +774,50 @@
 </div>
 </div>
 </section>
-<section class="section faq" data-feature="faq" hidden="" id="faq">
+<section class="section faq" data-feature="faq" id="faq" aria-labelledby="wedding-faq-title">
 <div class="section-inner">
-<h2>Häufige Fragen</h2>
+<h2 id="wedding-faq-title">Häufige Fragen zum Hochzeitscatering</h2>
 <div class="faq-list">
-<div class="faq-item">
-<button type="button">Küche vor Ort?</button>
-<div class="faq-a"><span class="ph">[Antwort]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Servicepersonal?</button>
-<div class="faq-a"><span class="ph">[Antwort]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Getränke?</button>
-<div class="faq-a"><span class="ph">[Antwort]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Wie früh sollten wir buchen?</button>
-<div class="faq-a"><span class="ph">[Antwort]</span></div>
-</div>
+<details class="faq-item">
+<summary>Was kostet Hochzeitscatering pro Person?</summary>
+<div class="faq-a"><p>Für eine Hochzeit mit 40 Gästen liegen unsere unverbindlichen Preisbeispiele bei 120 € pro Person für Buffet oder Sharing und bei 145 € für ein serviertes 3–4-Gänge-Menü. Gehobene Menüs mit mindestens fünf Gängen kalkulieren wir auf Anfrage. Der endgültige Preis hängt von Gästezahl, Menü, Location und Service ab.</p></div>
+</details>
+<details class="faq-item">
+<summary>Was ist im Preis für das Hochzeitscatering enthalten?</summary>
+<div class="faq-a"><p>Unsere unverbindlichen Hochzeitserlebnisse umfassen euren Privatkoch, beste Zutaten, professionellen Service, Teller und Besteck, Transport, persönliche Planung, einen Willkommensaperitif, Versicherung, Aufbau und Aufräumen. Euer persönliches Angebot bestätigt die konkreten Leistungen und den Gesamtpreis.</p></div>
+</details>
+<details class="faq-item">
+<summary>Stellt ihr Servicepersonal und Kellner für die Hochzeit?</summary>
+<div class="faq-a"><p>Ja. Wir planen mit etwa einer Servicekraft pro zehn Gäste. Die genaue Besetzung stimmen wir auf die Art des Dinners, eure Location und den Ablauf ab und bestätigen sie im Angebot.</p></div>
+</details>
+<details class="faq-item">
+<summary>Brauchen wir eine Küche in unserer Hochzeitslocation?</summary>
+<div class="faq-a"><p>Erzählt uns bei eurer Anfrage von der Location und den vorhandenen Küchenmöglichkeiten. Wir prüfen, was euer Koch und das Team benötigen, koordinieren den Aufbau mit der Location und klären zusätzlichen Ausstattungsbedarf im Angebot.</p></div>
+</details>
+<details class="faq-item">
+<summary>Sind Getränke beim Hochzeitscatering inklusive?</summary>
+<div class="faq-a"><p>Ein Willkommensaperitif gehört zu unseren unverbindlichen Hochzeitserlebnissen. Teilt uns eure Wünsche für Wein, weitere Getränke oder Barservice mit. Wir besprechen, was sich organisieren lässt, und weisen mögliche Zusatzkosten aus.</p></div>
+</details>
+<details class="faq-item">
+<summary>Können wir das Hochzeitsmenü individuell gestalten und Allergien berücksichtigen?</summary>
+<div class="faq-a"><p>Ja. Gemeinsam mit eurem Koch entsteht ein persönliches Menü passend zu euren Wünschen und zur Saison. Informiert uns bei der Planung über Allergien, Unverträglichkeiten sowie vegetarische oder vegane Gäste, damit der Koch passende Optionen mit euch abstimmen kann.</p></div>
+</details>
+<details class="faq-item">
+<summary>Können wir das Menü vorab probieren?</summary>
+<div class="faq-a"><p>Ja, wir organisieren ein Menü-Tasting im Rahmen der Planung. Unser Team klärt die Einzelheiten mit euch, bevor ihr euch endgültig entscheidet.</p></div>
+</details>
+<details class="faq-item">
+<summary>Wo in Deutschland bietet Chefmade Hochzeitscatering an?</summary>
+<div class="faq-a"><p>Wir arbeiten mit handverlesenen Köchen in ganz Deutschland, unter anderem in Berlin und Brandenburg, Hamburg und Norddeutschland, München und Oberbayern, Rheinland und Ruhrgebiet sowie in der Rhein-Main- und Rhein-Neckar-Region. Nennt uns eure Location oder Postleitzahl, damit wir die Verfügbarkeit prüfen können.</p></div>
+</details>
+<details class="faq-item">
+<summary>Wie früh sollten wir einen Hochzeitskoch buchen?</summary>
+<div class="faq-a"><p>Wir empfehlen, möglichst früh anzufragen, sobald euer Hochzeitstermin und die ungefähre Gästezahl feststehen, besonders für begehrte Wochenenden und Sommertermine. Die Verfügbarkeit hängt vom Koch, der Region und dem Datum ab. Auch kurzfristige Anfragen sind willkommen.</p></div>
+</details>
+<details class="faq-item">
+<summary>Wie bekommen wir ein persönliches Angebot für unser Hochzeitscatering?</summary>
+<div class="faq-a"><p>Teilt uns Datum, Location, geschätzte Gästezahl und euren gewünschten Dinnerstil mit oder bucht eine kostenlose Beratung. Unser Team bespricht Menü, Koch, Service und Logistik mit euch und erstellt ein persönliches Angebot.</p></div>
+</details>
 </div>
 </div>
 </section>
