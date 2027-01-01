@@ -2495,3 +2495,20 @@ html.shot-problem .reviews-track {
 @media (max-width: 799px) {
   .features-band .features { padding: 56px 24px 64px; }
 }
+
+/* Accessible native FAQ accordion; answers remain in the HTML when collapsed. */
+.faq-item summary {
+  display: block; list-style: none; cursor:pointer; position:relative;
+  padding: 20px 32px 20px 0; font-size:16px; font-weight:600; line-height:1.5;
+}
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after {
+  content:""; position:absolute; right:4px; top:50%; width:8px; height:8px;
+  border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  transform:translateY(-70%) rotate(45deg); transition:transform .2s ease;
+}
+.faq-item[open] summary::after { transform:translateY(-20%) rotate(225deg); }
+.faq-item summary:focus-visible { outline:2px solid var(--green-b); outline-offset:4px; border-radius:2px; }
+.faq-item[open] > .faq-a { display:block; }
+.faq-item .faq-a p { margin:0; font-size:16px; line-height:1.65; }
+@media(prefers-reduced-motion:reduce){.faq-item summary::after{transition:none}}
