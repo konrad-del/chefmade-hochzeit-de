@@ -52,7 +52,7 @@
       reviews: true,
       pricing: false,
       casestudy: true,
-      faq: false,
+      faq: true,
       addons: false,
       addonrows: true,
       regionchefs: true,
@@ -131,6 +131,94 @@
     html[data-market-mode="dk"] [data-market="de"],
     html[data-market-mode="de"] [data-market="dk"] { display: none !important; }
   </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does wedding catering cost per person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a wedding of 40 guests, our indicative examples are €120 per person for buffet or sharing and €145 for a seated three- to four-course dinner. Elevated menus of five or more courses are priced on request. Your final quote depends on the guest count, menu, venue and service requirements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the wedding catering price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our indicative wedding experiences include your private chef, premium ingredients, professional service, plates and cutlery, transport, personal planning, a welcome aperitif, insurance, setup and cleanup. Your personal proposal confirms the precise inclusions and total price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide waiters and service staff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We plan approximately one waiter for every ten guests. The exact staffing is tailored to your dining style, venue and timeline and confirmed in your quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do we need a kitchen at our wedding venue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tell us about your venue and its kitchen facilities when you enquire. We will review what your chef and team need, coordinate the setup with the venue and clarify any additional equipment requirements in your quote."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are drinks included in wedding catering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A welcome aperitif is included in the indicative wedding experiences. Tell us what you would like for wine, other drinks or bar service and we will discuss what can be arranged and clarify any additional costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we personalise the menu and account for dietary requirements?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your menu is created with your chef around your preferences and the season. Let us know about allergies, intolerances, vegetarian or vegan guests during planning so the chef can discuss suitable options with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we taste the menu before deciding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, we arrange a menu tasting as part of the planning process. Your team will agree the tasting details with you before you make your final decision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do you offer wedding catering?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We work with selected chefs across Germany, including Berlin and Brandenburg, Hamburg and Northern Germany, Munich and Upper Bavaria, Rhineland and Ruhr, and the Rhine-Main and Rhine-Neckar regions. Tell us your venue or postcode so we can check availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How early should we book our wedding chef?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend enquiring as soon as you know your wedding date and approximate guest count, especially for popular weekends and summer dates. Availability varies by chef, region and date; you can also ask about shorter-notice weddings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do we get a wedding catering proposal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send us your wedding date, location, estimated guest count and preferred dining style, or book a free consultation. Our team will discuss the menu, chef, service and practical arrangements with you and prepare a personalised proposal."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="variant-c">
 <header class="site-header">
@@ -686,26 +774,50 @@
 </div>
 </div>
 </section>
-<section class="section faq" data-feature="faq" hidden="" id="faq">
+<section class="section faq" data-feature="faq" id="faq" aria-labelledby="wedding-faq-title">
 <div class="section-inner">
-<h2>Frequently asked questions</h2>
+<h2 id="wedding-faq-title">Frequently asked questions about wedding catering</h2>
 <div class="faq-list">
-<div class="faq-item">
-<button type="button">Kitchen on site?</button>
-<div class="faq-a"><span class="ph">[Answer]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Service staff?</button>
-<div class="faq-a"><span class="ph">[Answer]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">Drinks?</button>
-<div class="faq-a"><span class="ph">[Answer]</span></div>
-</div>
-<div class="faq-item">
-<button type="button">How early should we book?</button>
-<div class="faq-a"><span class="ph">[Answer]</span></div>
-</div>
+<details class="faq-item">
+<summary>How much does wedding catering cost per person?</summary>
+<div class="faq-a"><p>For a wedding of 40 guests, our indicative examples are €120 per person for buffet or sharing and €145 for a seated three- to four-course dinner. Elevated menus of five or more courses are priced on request. Your final quote depends on the guest count, menu, venue and service requirements.</p></div>
+</details>
+<details class="faq-item">
+<summary>What is included in the wedding catering price?</summary>
+<div class="faq-a"><p>Our indicative wedding experiences include your private chef, premium ingredients, professional service, plates and cutlery, transport, personal planning, a welcome aperitif, insurance, setup and cleanup. Your personal proposal confirms the precise inclusions and total price.</p></div>
+</details>
+<details class="faq-item">
+<summary>Do you provide waiters and service staff?</summary>
+<div class="faq-a"><p>Yes. We plan approximately one waiter for every ten guests. The exact staffing is tailored to your dining style, venue and timeline and confirmed in your quote.</p></div>
+</details>
+<details class="faq-item">
+<summary>Do we need a kitchen at our wedding venue?</summary>
+<div class="faq-a"><p>Tell us about your venue and its kitchen facilities when you enquire. We will review what your chef and team need, coordinate the setup with the venue and clarify any additional equipment requirements in your quote.</p></div>
+</details>
+<details class="faq-item">
+<summary>Are drinks included in wedding catering?</summary>
+<div class="faq-a"><p>A welcome aperitif is included in the indicative wedding experiences. Tell us what you would like for wine, other drinks or bar service and we will discuss what can be arranged and clarify any additional costs.</p></div>
+</details>
+<details class="faq-item">
+<summary>Can we personalise the menu and account for dietary requirements?</summary>
+<div class="faq-a"><p>Yes. Your menu is created with your chef around your preferences and the season. Let us know about allergies, intolerances, vegetarian or vegan guests during planning so the chef can discuss suitable options with you.</p></div>
+</details>
+<details class="faq-item">
+<summary>Can we taste the menu before deciding?</summary>
+<div class="faq-a"><p>Yes, we arrange a menu tasting as part of the planning process. Your team will agree the tasting details with you before you make your final decision.</p></div>
+</details>
+<details class="faq-item">
+<summary>Where do you offer wedding catering?</summary>
+<div class="faq-a"><p>We work with selected chefs across Germany, including Berlin and Brandenburg, Hamburg and Northern Germany, Munich and Upper Bavaria, Rhineland and Ruhr, and the Rhine-Main and Rhine-Neckar regions. Tell us your venue or postcode so we can check availability.</p></div>
+</details>
+<details class="faq-item">
+<summary>How early should we book our wedding chef?</summary>
+<div class="faq-a"><p>We recommend enquiring as soon as you know your wedding date and approximate guest count, especially for popular weekends and summer dates. Availability varies by chef, region and date; you can also ask about shorter-notice weddings.</p></div>
+</details>
+<details class="faq-item">
+<summary>How do we get a wedding catering proposal?</summary>
+<div class="faq-a"><p>Send us your wedding date, location, estimated guest count and preferred dining style, or book a free consultation. Our team will discuss the menu, chef, service and practical arrangements with you and prepare a personalised proposal.</p></div>
+</details>
 </div>
 </div>
 </section>
