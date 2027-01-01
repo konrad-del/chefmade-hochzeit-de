@@ -1,0 +1,42 @@
+
+/* Copy the component styles, the localized section and enhancement script into the existing page. */
+.cmw-pricing{background:var(--cream,#f7f3ee);color:#262b25;padding:clamp(48px,7vw,92px) 20px;font-family:var(--font, sans-serif)}
+.cmw-pricing *{box-sizing:border-box}
+.cmw-wrap{max-width:1080px;margin:auto}
+.cmw-heading{text-align:center;max-width:730px;margin:0 auto 36px}
+.cmw-heading h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(36px,5vw,56px);font-weight:600;line-height:1.12;margin:0 0 14px;letter-spacing:-.035em}
+.cmw-heading p,.cmw-card p{font-size:16px;line-height:1.6;margin:0;color:#575c53}
+.cmw-guest{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;max-width:560px;margin:0 auto 30px;font-family:inherit}
+.cmw-guest label{font-weight:600;font-size:16px}
+.cmw-guest output{font-size:24px;font-weight:600;color:#204c38;font-variant-numeric:tabular-nums}
+.cmw-guest input{grid-column:1/-1;width:100%;accent-color:#204c38;cursor:pointer;min-height:32px;margin:0}
+.cmw-scale{grid-column:1/-1;display:flex;justify-content:space-between;color:#575c53;font-size:14px}
+.cmw-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.cmw-card{background:#fff;padding:26px 23px 22px;border:1px solid #dedbd2;border-radius:8px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cmw-format-icon{width:44px;height:44px;color:#315a46;margin:0 0 17px}
+.cmw-format-icon svg{width:100%;height:100%}
+.cmw-card h3{font-size:21px;font-weight:600;letter-spacing:-.025em;margin:0 0 10px;line-height:1.2}
+.cmw-card p{margin:0 0 22px;flex:1}
+.cmw-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 8px;margin-bottom:18px}
+.cmw-price strong{font-size:clamp(25px,2.8vw,35px);color:#204c38;font-weight:500;line-height:1.15}
+.cmw-price span,.cmw-total span{font-size:14px;color:#575c53}
+.cmw-total{display:flex;flex-direction:column;gap:6px;border-top:1px solid #dedbd2;padding-top:15px;width:100%}
+.cmw-total strong{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
+.cmw-included-title{text-align:center;font-size:clamp(23px,3vw,30px);font-weight:500;margin:45px 0 24px}
+.cmw-inclusions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:25px;row-gap:26px;list-style:none;padding:0;margin:0}
+.cmw-inclusions li{display:flex;align-items:flex-start;gap:14px}
+.cmw-inclusions svg{width:33px;height:33px;flex:0 0 33px;color:#315a46}
+.cmw-inclusions strong,.cmw-inclusions span{display:block}
+.cmw-inclusions strong{font-size:16px;line-height:1.3;margin-bottom:4px}
+.cmw-inclusions span{font-size:14px;line-height:1.5;color:#575c53}
+.cmw-bottom{text-align:center;margin:36px auto 0}
+.cmw-bottom p{font-size:14px;line-height:1.6;max-width:680px;color:#575c53;margin:0 auto 22px}
+.cmw-cta{display:inline-block;color:#fff!important;text-decoration:none;padding:15px 25px;border-radius:999px;font-weight:600;line-height:1.4}
+.cmw-cta:focus-visible,.cmw-guest input:focus-visible{outline:3px solid #a67b44;outline-offset:3px}
+@media(max-width:760px){.cmw-cards{grid-template-columns:1fr}.cmw-card{padding:21px}.cmw-inclusions{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.cmw-inclusions li{gap:9px}.cmw-inclusions svg{width:26px;height:26px;flex-basis:26px}}
+@media(max-width:370px){.cmw-inclusions{grid-template-columns:1fr}}
+
+/* Align to existing wedding site styles. */
+.cmw-bottom .cta-trust{margin:15px auto 0;color:#575c53;font-size:14px;}
+.cmw-inclusions a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+.cmw-cta:hover{filter:brightness(.96);}
